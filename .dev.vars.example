@@ -1,0 +1,10 @@
+# Resend API key for /api/contact email delivery
+RESEND_API_KEY=re_your_api_key_here
+
+# Optional overrides
+# Defaults to surya.vadapalli2006@gmail.com
+CONTACT_TO_EMAIL=surya.vadapalli2006@gmail.com
+
+# Optional sender (onboarding@resend.dev works without a custom domain,
+# but only delivers to your verified Resend account email).
+CONTACT_FROM_EMAIL="Portfolio Contact <onboarding@resend.dev>"

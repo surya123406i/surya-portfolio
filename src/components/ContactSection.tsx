@@ -216,7 +216,7 @@ export function ContactSection() {
                   Send a direct message
                 </h3>
                 <span className="font-mono text-[11px] text-[#595959]">
-                  Zod-validated /api/contact
+                  Direct to inbox
                 </span>
               </div>
 
