@@ -5,6 +5,11 @@ import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Copy, Send, ArrowUpRight, AlertCircle } from "lucide-react";
 import { PROFILE } from "@/data/profile";
+import {
+  buildDirectEmailLinks,
+  validateContactInput,
+  type DirectEmailLinks,
+} from "@/lib/gmail";
 import { Magnetic } from "./Magnetic";
 import { WordReveal, ClipReveal } from "./ScrollReveal";
 
@@ -16,6 +21,7 @@ export function ContactSection() {
   const [copiedKey, setCopiedKey] = useState<string | null>(null);
   const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
+  const [emailLinks, setEmailLinks] = useState<DirectEmailLinks | null>(null);
 
   const handleCopyValue = async (key: string, val: string) => {
     try {
@@ -29,36 +35,47 @@ export function ContactSection() {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setStatus("submitting");
     setFeedback("");
+    setEmailLinks(null);
 
-    try {
-      const res = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          email,
-          topic,
-          message,
-          source: "portfolio-contact",
-        }),
-      });
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        setStatus("error");
-        setFeedback(data.error ?? "Please verify your inputs and try again.");
-        return;
-      }
-      setStatus("success");
-      setFeedback(data.message);
-      setName("");
-      setEmail("");
-      setMessage("");
-    } catch {
+    const validationError = validateContactInput({ name, email, message });
+    if (validationError) {
       setStatus("error");
-      setFeedback("Unable to reach the local validation endpoint.");
+      setFeedback(validationError);
+      return;
     }
+
+    const payload = {
+      name: name.trim(),
+      email: email.trim(),
+      topic,
+      message: message.trim(),
+      source: "portfolio-contact" as const,
+    };
+
+    const links = buildDirectEmailLinks({
+      ...payload,
+      sourceLabel: "Portfolio Contact",
+    });
+
+    // Open Gmail compose synchronously inside the click gesture so popup blockers allow it.
+    window.open(links.gmailUrl, "_blank", "noopener,noreferrer");
+
+    setStatus("success");
+    setEmailLinks(links);
+    setFeedback(
+      `Opening Gmail compose to ${PROFILE.contacts.email.value} — click Send there to finish.`
+    );
+    setName("");
+    setEmail("");
+    setMessage("");
+
+    // Also deliver a server-side backup copy via /api/contact (non-blocking).
+    void fetch("/api/contact", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    }).catch(() => {});
   };
 
   return (
@@ -317,7 +334,28 @@ export function ContactSection() {
                     ) : (
                       <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden="true" />
                     )}
-                    <span>{feedback}</span>
+                    <div className="space-y-2.5">
+                      <span>{feedback}</span>
+                      {status === "success" && emailLinks && (
+                        <div className="flex flex-wrap gap-2">
+                          <a
+                            href={emailLinks.gmailUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 rounded-full bg-[#111111] px-3 py-1 font-medium text-white transition-opacity hover:opacity-85"
+                          >
+                            <span>Open in Gmail</span>
+                            <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                          </a>
+                          <a
+                            href={emailLinks.mailtoUrl}
+                            className="inline-flex items-center gap-1 rounded-full border border-[#DADADA] bg-white px-3 py-1 font-medium text-[#111111] transition-colors hover:border-[#111111]"
+                          >
+                            <span>Default Mail App</span>
+                          </a>
+                        </div>
+                      )}
+                    </div>
                   </motion.div>
                 )}
               </AnimatePresence>
