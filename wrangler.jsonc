@@ -1,7 +1,7 @@
 {
 	"$schema": "node_modules/wrangler/config-schema.json",
 	"main": ".open-next/worker.js",
-	"name": "surya-portfolio"
+	"name": "surya-portfolio",
 	"compatibility_date": "2026-12-23",
 	"compatibility_flags": [
 		"nodejs_compat",
