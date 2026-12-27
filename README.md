@@ -1,15 +1,17 @@
 # Hikaru — Portfolio & Freelancing Website
 
-Personal developer portfolio and freelancing studio for **Surya Praveen Vadapalli** (**Hikaru**), built with Next.js App Router, TypeScript, Tailwind CSS v4, Motion, and Playwright QA.
+Personal developer portfolio and freelancing studio for **Surya Praveen Vadapalli** (**Hikaru**), built with Next.js App Router, TypeScript, Tailwind CSS v4, GSAP, Motion, and Playwright QA.
 
 ## Key Routes
 
-- `/` — Monochrome editorial hero with stippled studio portrait, About Me, Projects, Skills, Labs, Blog, Contact, and right-side scroll-reveal dot navigation.
-- `/freelance` — Dedicated freelancing studio page (reached by clicking **Hikaru** in the navigation from any page) with service tiers, 6-stage project process, and validated enquiry form.
-- `/projects` & `/projects/[slug]` — Full case studies (`IRIS`, `Bitcoin Monitoring & Investigation Platform`, `KIVA`, `JanaSankalp`, `Campus Pulse / NexusVoca`, `LocalConnect`, `Maa Tarini Print Platform`).
-- `/skills` — 8-category technical capability breakdown (`Programming`, `Frontend`, `Backend`, `Database`, `Mobile`, `AI/ML`, `Cybersecurity`, `Tools`).
-- `/labs` — Interactive `SIH26146` anomaly scoring & `IRIS` memory gate simulations plus research notes.
-- `/blog` & `/blog/[slug]` — Monochrome editorial technical notes.
+- `/` — Monochrome editorial hero with stippled studio portrait, About, animated Process flowchart, Projects, ordered Skills dossier, Contact, and right-side scroll-reveal dot navigation.
+- `/freelance` — Dedicated freelancing studio page with service tiers, process breakdown, and validated enquiry form.
+- `/projects` — Selected main projects:
+  - `JanaSankalp`
+  - `Bitcoin Transaction Monitoring System` (`/projects/bitcoin-intelligence` case study)
+  - `AI-Powered BTC/USDT Trading System`
+  - `Maa Tarini Xerox & Stationery` (`/projects/xerox-platform` case study)
+- `/skills` — 5 focused domains ordered by priority: `Cybersecurity`, `AI / ML`, `Programming`, `Web Development`, and `Android Development`.
 - `/contact` — Direct contact links and Zod-validated message form (`/api/contact`).
 
 ## Running Locally
@@ -19,19 +21,16 @@ npm install
 npm run dev       # http://localhost:3000
 ```
 
-Or build and run production + E2E tests:
+Or check types, lint, and production build:
 
 ```bash
 npm run typecheck
 npm run lint
 npm run build
-npm run test:e2e
 ```
 
-## Pending Personal Information Before Production Launch
+## Contact & Deployment Notes
 
-Replace the clearly marked placeholders in `src/data/profile.ts`, `src/data/projects.ts`, and `.env` before deploying:
-- Verified personal email address (currently `hikaru@placeholder.dev`) & SMTP/Resend transport in `/api/contact`.
-- Verified GitHub and LinkedIn profile URLs.
-- Public repository / live demo URLs and screenshots for case studies (and source details for `JanaSankalp` and `Campus Pulse / NexusVoca`).
-- Custom production domain for `PROFILE.contacts.siteUrl` (`sitemap.ts` / `robots.ts`).
+- Direct email: `surya.vadapalli2006@gmail.com`
+- Update placeholder GitHub/LinkedIn profile URLs and custom production domain (`PROFILE.contacts.siteUrl`) in `src/data/profile.ts` before final production launch.
+- Wire SMTP/Resend transport in `/api/contact` when deploying live email delivery.

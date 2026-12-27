@@ -84,7 +84,7 @@ export function ContactSection() {
               <div className="mono-card flex items-center justify-between gap-3 p-4 transition-colors hover:border-[#111111]">
                 <div className="min-w-0">
                   <p className="font-mono text-[11px] text-[#595959]">
-                    Email [Placeholder]
+                    Email
                   </p>
                   <p className="truncate text-sm font-semibold text-[#111111]">
                     {PROFILE.contacts.email.value}

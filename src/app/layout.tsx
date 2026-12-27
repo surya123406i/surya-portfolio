@@ -61,7 +61,6 @@ export const metadata: Metadata = {
     "Ethical Hacker",
     "Freelance Web Developer",
     "Next.js Portfolio",
-    "IRIS AI Assistant",
     "SIH26146",
   ],
   authors: [{ name: PROFILE.name }],

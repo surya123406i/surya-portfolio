@@ -66,9 +66,9 @@ export const PROFILE = {
   ],
   contacts: {
     email: {
-      value: "hikaru@placeholder.dev",
-      isPlaceholder: true,
-      note: "Placeholder address — replace with your verified email before production launch.",
+      value: "surya.vadapalli2006@gmail.com",
+      isPlaceholder: false,
+      note: "Direct email — click to copy.",
     },
     github: {
       label: "GitHub",

@@ -79,12 +79,6 @@ export function Footer() {
             <Link href="/skills" className="hover:underline">
               Skills
             </Link>
-            <Link href="/labs" className="hover:underline">
-              Labs
-            </Link>
-            <Link href="/blog" className="hover:underline">
-              Blog
-            </Link>
             <Link href="/contact" className="hover:underline">
               Contact
             </Link>

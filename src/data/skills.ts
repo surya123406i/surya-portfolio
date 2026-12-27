@@ -35,7 +35,6 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
         name: "Linux",
         tier: "comfortable",
         summary: "Arch Linux + Hyprland daily driver, systemd, shell scripting & process debugging.",
-        projectSlug: "iris",
       },
       {
         name: "Networking",
@@ -80,8 +79,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: "Local LLMs & RAG",
         tier: "learning",
-        summary: "Offline Ollama routing & ChromaDB cosine-gated dual-tier memory in IRIS.",
-        projectSlug: "iris",
+        summary: "Offline Ollama routing & ChromaDB cosine-gated dual-tier vector memory.",
       },
     ],
   },
@@ -96,8 +94,8 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
       {
         name: "Python",
         tier: "comfortable",
-        summary: "Primary language for IRIS voice/memory modules and FastAPI analytics.",
-        projectSlug: "iris",
+        summary: "Primary language for FastAPI analytics, ML pipelines & automation scripts.",
+        projectSlug: "bitcoin-intelligence",
       },
       {
         name: "JavaScript",

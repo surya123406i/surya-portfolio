@@ -118,7 +118,7 @@ export function Navbar() {
           })}
         </nav>
 
-        {/* RIGHT: Email placeholder pill + solid Copy button */}
+        {/* RIGHT: Email pill + solid Copy button */}
         <div className="flex items-center gap-2">
           <div
             className="hidden items-center gap-2 rounded-full border-[1.5px] border-[#111111] bg-white py-1 pr-1 pl-4 sm:flex"
@@ -137,12 +137,12 @@ export function Navbar() {
                   <>
                     <Check className="h-3 w-3" aria-hidden="true" />
                     <span>
-                      Copied<span className="sr-only"> placeholder email address</span>
+                      Copied<span className="sr-only"> email address</span>
                     </span>
                   </>
                 ) : (
                   <span>
-                    Copy<span className="sr-only"> placeholder email address</span>
+                    Copy<span className="sr-only"> email address</span>
                   </span>
                 )}
               </button>

@@ -267,7 +267,7 @@ export function FreelanceExperience() {
 
               <div className="mono-card p-5">
                 <p className="font-mono text-[11px] text-[#595959]">
-                  Direct Email Alternative [Placeholder]
+                  Direct Email
                 </p>
                 <p className="mt-1 text-sm font-semibold text-[#111111]">
                   {PROFILE.contacts.email.value}

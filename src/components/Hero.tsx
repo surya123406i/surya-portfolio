@@ -27,7 +27,7 @@ interface MorphParticle extends ParticlePoint {
 const HERO_GREETINGS = [
   `Hi, I'm ${PROFILE.brand}`,
   "CMRIT ’28 · 8.24 CGPA",
-  "Built IRIS & SIH26146",
+  "Built SIH26146 & More",
   "Open for Freelance",
 ];
 
