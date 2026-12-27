@@ -111,47 +111,84 @@ export function ContactSection() {
                 </Magnetic>
               </div>
 
-              <button
-                type="button"
-                onClick={() =>
-                  handleCopyValue("github", PROFILE.contacts.github.placeholderHandle)
-                }
-                className="mono-card group flex w-full items-center justify-between p-4 text-left transition-all hover:border-[#111111]"
-              >
-                <div>
+              <div className="mono-card flex items-center justify-between gap-3 p-4 transition-colors hover:border-[#111111]">
+                <div className="min-w-0">
                   <p className="font-mono text-[11px] text-[#595959]">
-                    GitHub [Placeholder]
+                    {PROFILE.contacts.phone.label}
                   </p>
-                  <p className="text-sm font-medium text-[#111111]">
-                    {PROFILE.contacts.github.placeholderHandle}
-                  </p>
+                  <a
+                    href={PROFILE.contacts.phone.href}
+                    className="font-mono-tech block truncate text-sm font-semibold text-[#111111] hover:underline"
+                  >
+                    {PROFILE.contacts.phone.value}
+                  </a>
                 </div>
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#DADADA] px-2.5 py-0.5 font-mono text-[11px] text-[#595959] group-hover:border-[#111111] group-hover:text-[#111111]">
-                  <span>{copiedKey === "github" ? "Copied" : "Copy Handle"}</span>
-                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                </span>
-              </button>
+                <Magnetic strength={0.16}>
+                  <button
+                    type="button"
+                    onClick={() => handleCopyValue("phone", PROFILE.contacts.phone.value)}
+                    className="inline-flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#DADADA] bg-white px-3.5 text-xs font-semibold text-[#111111] transition-colors hover:border-[#111111] hover:bg-[#111111] hover:text-white active:scale-[0.97]"
+                  >
+                    {copiedKey === "phone" ? (
+                      <>
+                        <Check className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Copied</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="h-3.5 w-3.5" aria-hidden="true" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </Magnetic>
+              </div>
 
-              <button
-                type="button"
-                onClick={() =>
-                  handleCopyValue("linkedin", PROFILE.contacts.linkedin.placeholderHandle)
-                }
-                className="mono-card group flex w-full items-center justify-between p-4 text-left transition-all hover:border-[#111111]"
-              >
-                <div>
-                  <p className="font-mono text-[11px] text-[#595959]">
-                    LinkedIn [Placeholder]
-                  </p>
-                  <p className="text-sm font-medium text-[#111111]">
-                    {PROFILE.contacts.linkedin.placeholderHandle}
-                  </p>
-                </div>
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#DADADA] px-2.5 py-0.5 font-mono text-[11px] text-[#595959] group-hover:border-[#111111] group-hover:text-[#111111]">
-                  <span>{copiedKey === "linkedin" ? "Copied" : "Copy Handle"}</span>
-                  <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
-                </span>
-              </button>
+              {PROFILE.contacts.github.visible && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleCopyValue("github", PROFILE.contacts.github.placeholderHandle)
+                  }
+                  className="mono-card group flex w-full items-center justify-between p-4 text-left transition-all hover:border-[#111111]"
+                >
+                  <div>
+                    <p className="font-mono text-[11px] text-[#595959]">
+                      {PROFILE.contacts.github.label}
+                    </p>
+                    <p className="text-sm font-medium text-[#111111]">
+                      {PROFILE.contacts.github.placeholderHandle}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#DADADA] px-2.5 py-0.5 font-mono text-[11px] text-[#595959] group-hover:border-[#111111] group-hover:text-[#111111]">
+                    <span>{copiedKey === "github" ? "Copied" : "Copy Handle"}</span>
+                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  </span>
+                </button>
+              )}
+
+              {PROFILE.contacts.linkedin.visible && (
+                <button
+                  type="button"
+                  onClick={() =>
+                    handleCopyValue("linkedin", PROFILE.contacts.linkedin.placeholderHandle)
+                  }
+                  className="mono-card group flex w-full items-center justify-between p-4 text-left transition-all hover:border-[#111111]"
+                >
+                  <div>
+                    <p className="font-mono text-[11px] text-[#595959]">
+                      {PROFILE.contacts.linkedin.label}
+                    </p>
+                    <p className="text-sm font-medium text-[#111111]">
+                      {PROFILE.contacts.linkedin.placeholderHandle}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-1 rounded-full border border-[#DADADA] px-2.5 py-0.5 font-mono text-[11px] text-[#595959] group-hover:border-[#111111] group-hover:text-[#111111]">
+                    <span>{copiedKey === "linkedin" ? "Copied" : "Copy Handle"}</span>
+                    <ArrowUpRight className="h-3 w-3" aria-hidden="true" />
+                  </span>
+                </button>
+              )}
             </div>
 
             <div className="mt-6">

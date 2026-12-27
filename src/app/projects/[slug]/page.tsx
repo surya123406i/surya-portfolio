@@ -288,14 +288,30 @@ export default async function ProjectCaseStudyPage({
                   {project.links.placeholderReason}
                 </p>
               </div>
-              <div className="mt-4 flex flex-wrap gap-2">
-                <span className="rounded-full border border-[#DADADA] bg-white px-3 py-1 font-mono text-[11px] text-[#595959]">
-                  GitHub: [Placeholder]
-                </span>
-                <span className="rounded-full border border-[#DADADA] bg-white px-3 py-1 font-mono text-[11px] text-[#595959]">
-                  Live Demo: [Placeholder]
-                </span>
-              </div>
+              {(project.links.github || project.links.live) && (
+                <div className="mt-4 flex flex-wrap gap-2">
+                  {project.links.github && (
+                    <a
+                      href={project.links.github}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-full border border-[#111111] bg-white px-3 py-1 font-mono text-[11px] text-[#111111] hover:bg-[#111111] hover:text-white"
+                    >
+                      GitHub
+                    </a>
+                  )}
+                  {project.links.live && (
+                    <a
+                      href={project.links.live}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="rounded-full border border-[#111111] bg-white px-3 py-1 font-mono text-[11px] text-[#111111] hover:bg-[#111111] hover:text-white"
+                    >
+                      Live Demo
+                    </a>
+                  )}
+                </div>
+              )}
             </div>
           </section>
 
